@@ -1,0 +1,20 @@
+{
+ "name": "C3",
+ "run": "runs/B",
+ "mode": "siminit",
+ "t_start": 0.7,
+ "guidance": 1.5,
+ "steps": 50,
+ "subset": "tune",
+ "n": 497,
+ "age_centile_bias": 0.1093571541942538,
+ "real_vs_generated_auroc": 0.781986272473551,
+ "age_mae_years": 2.006887559881448,
+ "rate_rhythm_adherence": 0.9073761261261262,
+ "false_early_beats_normal": 0.1566265060240964,
+ "rmssd_median_centile_normal": 0.37087989162946466,
+ "pac_a_like": 0.9,
+ "pac_v_like": 0.05,
+ "pvc_a_like": 0.4230769230769231,
+ "pvc_v_like": 0.8461538461538461
+}

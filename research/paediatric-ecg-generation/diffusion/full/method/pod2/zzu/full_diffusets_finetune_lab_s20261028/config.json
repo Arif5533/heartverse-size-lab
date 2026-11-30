@@ -1,0 +1,21 @@
+{
+ "arm": "diffusets_finetune_lab",
+ "seed": 20261028,
+ "hyper": {
+  "epochs": 600,
+  "lr": 0.0001,
+  "batch_size": 256,
+  "num_train_steps": 1000,
+  "unet_kernel_size": 7,
+  "unet_num_level": 7,
+  "beta_start": 0.00085,
+  "beta_end": 0.012
+ },
+ "n_train": 8532,
+ "updates": 20400,
+ "checkpoint_epochs": {
+  "50": 300,
+  "75": 450,
+  "100": 600
+ }
+}

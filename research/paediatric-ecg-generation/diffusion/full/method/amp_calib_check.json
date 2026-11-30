@@ -1,0 +1,339 @@
+{
+ "note": "CHECK: same gen_train requests, prior revision 2 WITH calibration applied",
+ "bands": [
+  "1-2",
+  "3-5",
+  "6-9",
+  "10-14"
+ ],
+ "shrink": {
+  "t_v1_mv": [
+   1.006854384508309,
+   0.9967653890959857,
+   0.9358366017660449,
+   0.9947734651031119
+  ],
+  "r_v1_mv": [
+   1.0247084129139519,
+   0.9968905500204303,
+   1.0079849154186094,
+   0.9693165537157199
+  ],
+  "s_v1_mv": [
+   0.9754308700275629,
+   1.0066636345634783,
+   0.9989069806652867,
+   1.0000630838225626
+  ],
+  "r_v6_mv": [
+   0.9952034053962242,
+   1.0067277126082987,
+   1.008945100841801,
+   1.0061813372172876
+  ],
+  "s_v6_mv": [
+   1.0116125524362376,
+   0.9998083025901278,
+   0.991519022055124,
+   0.9975339656340197
+  ],
+  "t_v5_mv": [
+   0.9485705283120651,
+   0.9922065533327155,
+   1.0016467391376478,
+   0.9920706898107706
+  ]
+ },
+ "bias": {
+  "t_v1_mv": [
+   -0.04198010528431351,
+   -0.03704425447584461,
+   -0.028808271072079172,
+   0.025136981225502147
+  ],
+  "r_v1_mv": [
+   0.023314057820254197,
+   0.003463394540250686,
+   -0.03221205543891077,
+   -0.05664215170560005
+  ],
+  "s_v1_mv": [
+   -0.09164190820660008,
+   -0.0005915110686425251,
+   -0.03381267575678562,
+   -0.07729230117792679
+  ],
+  "r_v6_mv": [
+   -0.04280880990170777,
+   -0.011846044215447216,
+   0.006725437601159373,
+   -0.02079942645455149
+  ],
+  "s_v6_mv": [
+   0.011931206684699908,
+   -0.0019663681536654307,
+   -0.0032633209375723497,
+   -0.023193421508540438
+  ],
+  "t_v5_mv": [
+   0.02182860100720696,
+   -0.005696935483595039,
+   0.006003369994433627,
+   -0.009715875980141259
+  ]
+ },
+ "detail": {
+  "t_v1_mv": [
+   {
+    "target_sd": 0.12556270473820172,
+    "model_scatter_sd": 0.07208426369286618,
+    "real_clean_sd": 0.14553008958407115,
+    "generated_sd": 0.1485234113086527,
+    "generated_over_real": 1.020568404328868,
+    "real_positive_share": 0.08413461538461539,
+    "target_positive_share": 0.115,
+    "generated_positive_share": 0.13
+   },
+   {
+    "target_sd": 0.1299285264626333,
+    "model_scatter_sd": 0.06534863001957819,
+    "real_clean_sd": 0.14506147798878444,
+    "generated_sd": 0.13372790707959933,
+    "generated_over_real": 0.9218705678011817,
+    "real_positive_share": 0.09083402146985962,
+    "target_positive_share": 0.11,
+    "generated_positive_share": 0.135
+   },
+   {
+    "target_sd": 0.13747030938706298,
+    "model_scatter_sd": 0.073346798231168,
+    "real_clean_sd": 0.1480895346078659,
+    "generated_sd": 0.1289970438152404,
+    "generated_over_real": 0.8710746789556636,
+    "real_positive_share": 0.15625,
+    "target_positive_share": 0.135,
+    "generated_positive_share": 0.18
+   },
+   {
+    "target_sd": 0.21950380696876265,
+    "model_scatter_sd": 0.06352240230018329,
+    "real_clean_sd": 0.2274086279176613,
+    "generated_sd": 0.2606305554963842,
+    "generated_over_real": 1.1460891254783512,
+    "real_positive_share": 0.31149245969838796,
+    "target_positive_share": 0.23,
+    "generated_positive_share": 0.33
+   }
+  ],
+  "r_v1_mv": [
+   {
+    "target_sd": 0.35874732888240213,
+    "model_scatter_sd": 0.17966325449151718,
+    "real_clean_sd": 0.4091662630859189,
+    "generated_sd": 0.44448351822662313,
+    "generated_over_real": 1.0863151689837345,
+    "real_positive_share": null,
+    "target_positive_share": null,
+    "generated_positive_share": null
+   },
+   {
+    "target_sd": 0.3980035297166105,
+    "model_scatter_sd": 0.1370156737606557,
+    "real_clean_sd": 0.4197576920146008,
+    "generated_sd": 0.4152097773268833,
+    "generated_over_real": 0.9891653809465883,
+    "real_positive_share": null,
+    "target_positive_share": null,
+    "generated_positive_share": null
+   },
+   {
+    "target_sd": 0.3428018435870766,
+    "model_scatter_sd": 0.11087487791122547,
+    "real_clean_sd": 0.36289185636116167,
+    "generated_sd": 0.36890032693417446,
+    "generated_over_real": 1.01655719319045,
+    "real_positive_share": null,
+    "target_positive_share": null,
+    "generated_positive_share": null
+   },
+   {
+    "target_sd": 0.2746762379478374,
+    "model_scatter_sd": 0.10666694074624261,
+    "real_clean_sd": 0.28682041981082457,
+    "generated_sd": 0.2643992969607308,
+    "generated_over_real": 0.9218287077855828,
+    "real_positive_share": null,
+    "target_positive_share": null,
+    "generated_positive_share": null
+   }
+  ],
+  "s_v1_mv": [
+   {
+    "target_sd": 0.5115227562990227,
+    "model_scatter_sd": 0.21826227840982584,
+    "real_clean_sd": 0.5446049956023429,
+    "generated_sd": 0.6703533329045444,
+    "generated_over_real": 1.2308982442643985,
+    "real_positive_share": null,
+    "target_positive_share": null,
+    "generated_positive_share": null
+   },
+   {
+    "target_sd": 0.5018439275629232,
+    "model_scatter_sd": 0.17205648021123945,
+    "real_clean_sd": 0.5336837829313319,
+    "generated_sd": 0.5318139890127589,
+    "generated_over_real": 0.9964964385683542,
+    "real_positive_share": null,
+    "target_positive_share": null,
+    "generated_positive_share": null
+   },
+   {
+    "target_sd": 0.5005742188090714,
+    "model_scatter_sd": 0.15949072692909888,
+    "real_clean_sd": 0.524847000771877,
+    "generated_sd": 0.577715364044795,
+    "generated_over_real": 1.1007310000727184,
+    "real_positive_share": null,
+    "target_positive_share": null,
+    "generated_positive_share": null
+   },
+   {
+    "target_sd": 0.47550815079786607,
+    "model_scatter_sd": 0.1877120228335268,
+    "real_clean_sd": 0.5112458639493948,
+    "generated_sd": 0.5314014557358748,
+    "generated_over_real": 1.0394244593604676,
+    "real_positive_share": null,
+    "target_positive_share": null,
+    "generated_positive_share": null
+   }
+  ],
+  "r_v6_mv": [
+   {
+    "target_sd": 0.5067078694393166,
+    "model_scatter_sd": 0.1370014787892262,
+    "real_clean_sd": 0.5225563113429739,
+    "generated_sd": 0.5764618983339823,
+    "generated_over_real": 1.1031574699623676,
+    "real_positive_share": null,
+    "target_positive_share": null,
+    "generated_positive_share": null
+   },
+   {
+    "target_sd": 0.4956006625587242,
+    "model_scatter_sd": 0.10341541526726823,
+    "real_clean_sd": 0.509539796181083,
+    "generated_sd": 0.5526176961155725,
+    "generated_over_real": 1.084542758499633,
+    "real_positive_share": null,
+    "target_positive_share": null,
+    "generated_positive_share": null
+   },
+   {
+    "target_sd": 0.4893022044488041,
+    "model_scatter_sd": 0.1197741687259063,
+    "real_clean_sd": 0.5080008540945311,
+    "generated_sd": 0.6039721539338198,
+    "generated_over_real": 1.1889195639451227,
+    "real_positive_share": null,
+    "target_positive_share": null,
+    "generated_positive_share": null
+   },
+   {
+    "target_sd": 0.4591268403951165,
+    "model_scatter_sd": 0.08976062844321828,
+    "real_clean_sd": 0.4706043993098327,
+    "generated_sd": 0.5120760626184068,
+    "generated_over_real": 1.0881242575917152,
+    "real_positive_share": null,
+    "target_positive_share": null,
+    "generated_positive_share": null
+   }
+  ],
+  "s_v6_mv": [
+   {
+    "target_sd": 0.2125184488347225,
+    "model_scatter_sd": 0.06125696817888076,
+    "real_clean_sd": 0.22354314670211328,
+    "generated_sd": 0.23498460254923964,
+    "generated_over_real": 1.0511823154318074,
+    "real_positive_share": null,
+    "target_positive_share": null,
+    "generated_positive_share": null
+   },
+   {
+    "target_sd": 0.16518680815867773,
+    "model_scatter_sd": 0.06446778729934101,
+    "real_clean_sd": 0.1772916146333028,
+    "generated_sd": 0.18915808869073755,
+    "generated_over_real": 1.0669319532228216,
+    "real_positive_share": null,
+    "target_positive_share": null,
+    "generated_positive_share": null
+   },
+   {
+    "target_sd": 0.18609026630644324,
+    "model_scatter_sd": 0.05949665454272735,
+    "real_clean_sd": 0.19386733708090514,
+    "generated_sd": 0.18179802913946505,
+    "generated_over_real": 0.937744500320839,
+    "real_positive_share": null,
+    "target_positive_share": null,
+    "generated_positive_share": null
+   },
+   {
+    "target_sd": 0.16933500526970907,
+    "model_scatter_sd": 0.06144067909542831,
+    "real_clean_sd": 0.17974440631051464,
+    "generated_sd": 0.2003349959337404,
+    "generated_over_real": 1.1145548284137132,
+    "real_positive_share": null,
+    "target_positive_share": null,
+    "generated_positive_share": null
+   }
+  ],
+  "t_v5_mv": [
+   {
+    "target_sd": 0.23209509907647136,
+    "model_scatter_sd": 0.08419912665029106,
+    "real_clean_sd": 0.2357101805251156,
+    "generated_sd": 0.29152122946273457,
+    "generated_over_real": 1.2367782707275647,
+    "real_positive_share": null,
+    "target_positive_share": null,
+    "generated_positive_share": null
+   },
+   {
+    "target_sd": 0.21750478480814936,
+    "model_scatter_sd": 0.0725388683946258,
+    "real_clean_sd": 0.22767455354366894,
+    "generated_sd": 0.27659049994258605,
+    "generated_over_real": 1.2148503011757739,
+    "real_positive_share": null,
+    "target_positive_share": null,
+    "generated_positive_share": null
+   },
+   {
+    "target_sd": 0.2605244421946664,
+    "model_scatter_sd": 0.06989233537155304,
+    "real_clean_sd": 0.27015115357998787,
+    "generated_sd": 0.28899735552934436,
+    "generated_over_real": 1.069761693406119,
+    "real_positive_share": null,
+    "target_positive_share": null,
+    "generated_positive_share": null
+   },
+   {
+    "target_sd": 0.24730533015577727,
+    "model_scatter_sd": 0.07459428000499015,
+    "real_clean_sd": 0.25643355132616447,
+    "generated_sd": 0.2969258524510899,
+    "generated_over_real": 1.1579056286336815,
+    "real_positive_share": null,
+    "target_positive_share": null,
+    "generated_positive_share": null
+   }
+  ]
+ }
+}

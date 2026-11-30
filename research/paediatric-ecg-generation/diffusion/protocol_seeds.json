@@ -1,0 +1,53 @@
+{
+ "locked_utc": "2026-11-18T01:18:01.922528+00:00",
+ "status": "Locked before training any run below. Existing results known at lock time: A (Mac, MPS, seed 20261028) and B (RunPod, CUDA, seed 20261028), see README.md.",
+ "question": "Does developmental knowledge (Stage 1 profile targets + VCG simulator pretraining) make diffusion-generated pediatric ECGs more age-appropriate than age conditioning alone, at equal training compute, across seeds? Which component contributes?",
+ "arms": {
+  "A20": "arm A, 20,000 real-data steps",
+  "A28": "A20 continued to 28,000 real-data steps (compute-matched control for B)",
+  "B": "arm B: 8,000 simulator steps + 20,000 real-data steps, profile targets",
+  "Bt": "arm B profile targets only: 20,000 real-data steps, no simulator pretraining",
+  "As": "arm A + 8,000 simulator steps (targets hidden) + 20,000 real-data steps"
+ },
+ "seeds": [
+  20261028,
+  1,
+  2
+ ],
+ "hardware": "All arms on RunPod NVIDIA RTX 4090 (CUDA). B seed 20261028 is the existing run/B (also RTX 4090). The Mac-trained A is a sensitivity check only.",
+ "fixed_settings": "Same network, data split, batch 32, lr 2e-4, EMA 0.999, label dropout 0.15, PAC/PVC 3x sampling (train.py). Evaluation: evaluate.py on all 1,004 gen_val records, guidance 1.5, 50 sampling steps, generation seed 20261028.",
+ "primary_measures": {
+  "age_centile_bias": "Normal requests: mean over 18 Stage 1 features of |median centile of generated ECGs - 0.5|. Lower is better.",
+  "real_vs_generated_auroc": "Out-of-fold AUROC of a classifier separating real from generated ECGs on measured features + age (evaluate.py). Lower is better (0.5 = indistinguishable).",
+  "age_mae_years": "Mean absolute error of age predicted from generated ECG features by a regressor trained on real gen_train ECGs. Lower is better.",
+  "rate_rhythm_adherence": "Mean of: tachycardia requests with heart rate above age p98, bradycardia requests below age p2. Higher is better.",
+  "false_early_beats_normal": "Normal requests (with a successful ectopy scan) containing at least one A-like or V-like premature beat (prematurity < 0.85 of median RR; evaluate.py ectopy scan). Lower is better."
+ },
+ "uncertainty": "Patient-level bootstrap of gen_val (2,000 resamples, seed 20261117). In each resample the measure is computed per seed and averaged over the 3 seeds; differences are paired on the same resampled patients.",
+ "primary_comparison": "B vs A28",
+ "secondary_comparisons": [
+  "B vs A20",
+  "Bt vs A20 (targets alone)",
+  "As vs A28 (simulator alone)",
+  "B vs Bt",
+  "B vs As"
+ ],
+ "decision_rule": "Per measure, an arm is \"better\" if the 95% CI of the difference excludes 0 in its favour AND it is better in every seed; \"worse\" if the CI excludes 0 against it. Overall \"better\" if better on at least 3 of 5 measures and worse on none; \"mixed\" if better on some; otherwise \"not better\". No multiplicity adjustment; all comparisons reported.",
+ "secondary_checks": [
+  "Nearest-training-neighbour distance (memorisation screen)",
+  "Waveform-level copying check of the generated ECGs closest to training data, compared with real gen_val ECGs"
+ ],
+ "not_claimed": "Generator fidelity is not evidence of classifier benefit. No clinician review of generated ECGs.",
+ "sha256": {
+  "train.py": "cdd916071c053fccfbd9e6de69d611252877b3816c1c37b303022d68ee4e2dda",
+  "model.py": "edafb3e0d704f0ca0b7094e7cbb8b892fee0704105a1ad2d83d52e626a827355",
+  "sample.py": "8390d043ee325828eeced7d8cd8af177c490528b9ed51e2215ad0a8ae226fbba",
+  "targets.py": "084d4e763c55ceb5525028251b56452c509748ecf41482dcaf4e25785da35dbe",
+  "evaluate.py": "0b18cc574052500106adceaa780a64f02bf49a7a53661bfb9c06031d682f405b",
+  "compare.py": "f8651faa0cd3726c4b405489298cb7cd76b8bffc1936b5025af0d012e3df28ef",
+  "runpod_B/run_seeds.sh": "b26cd6b7be45d8f5742be251d44879b1f855badf6789a80f2b087883b1518cdb",
+  "data/protocol.json": "67dd99b7a8ce17bba6eccd32f007c69699a72d0343d88fc4b9bdd8893d4d7cad",
+  "data/real.csv": "e5fdb07242ee175f4dc2df5e6b3a79c912f8eb3da99eb32453417f519b3c60e2",
+  "data/sim.csv": "dce98d39a242428a101e56093dd9cf0af89cf2929cfcb3bf8fb3a5c3873a791f"
+ }
+}

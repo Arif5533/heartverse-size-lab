@@ -1,0 +1,461 @@
+{
+ "subset": "report half",
+ "n_records": 507,
+ "n_patients": 423,
+ "real_reference": {
+  "age_centile_bias": 0.041116497500414295,
+  "real_vs_generated_auroc": NaN,
+  "age_mae_years": 2.013847833621915,
+  "rate_rhythm_adherence": 0.8495887191539365,
+  "false_early_beats_normal": 0.04225352112676056
+ },
+ "arms": {
+  "B": {
+   "age_centile_bias": {
+    "value": 0.08752231084274453,
+    "ci95": [
+     0.0827755769543553,
+     0.11329335302852443
+    ]
+   },
+   "real_vs_generated_auroc": {
+    "value": 0.9325256683116215,
+    "ci95": [
+     0.9183092026971191,
+     0.9457955570573833
+    ]
+   },
+   "age_mae_years": {
+    "value": 1.8017242509196676,
+    "ci95": [
+     1.694377450934747,
+     1.915074484496325
+    ]
+   },
+   "rate_rhythm_adherence": {
+    "value": 0.9381120250685467,
+    "ci95": [
+     0.9053024119459521,
+     0.9669522300328446
+    ]
+   },
+   "false_early_beats_normal": {
+    "value": 0.488262910798122,
+    "ci95": [
+     0.4166666666666667,
+     0.5572139303482587
+    ]
+   }
+  },
+  "Bfix": {
+   "age_centile_bias": {
+    "value": 0.12167265285191957,
+    "ci95": [
+     0.09802279385069974,
+     0.14921982113731286
+    ]
+   },
+   "real_vs_generated_auroc": {
+    "value": 0.84445853321354,
+    "ci95": [
+     0.8211963796182425,
+     0.8667903691345108
+    ]
+   },
+   "age_mae_years": {
+    "value": 1.996611284516332,
+    "ci95": [
+     1.8587322432888973,
+     2.1395114173338676
+    ]
+   },
+   "rate_rhythm_adherence": {
+    "value": 0.8884536710623667,
+    "ci95": [
+     0.8299251234794545,
+     0.9425090786698057
+    ]
+   },
+   "false_early_beats_normal": {
+    "value": 0.215962441314554,
+    "ci95": [
+     0.12364143920595534,
+     0.3114226538568643
+    ]
+   }
+  },
+  "A28": {
+   "age_centile_bias": {
+    "value": 0.13970798341531987,
+    "ci95": [
+     0.12813560291934714,
+     0.15387555910494372
+    ]
+   },
+   "real_vs_generated_auroc": {
+    "value": 0.9492285863523321,
+    "ci95": [
+     0.9372514969449897,
+     0.9600399471163511
+    ]
+   },
+   "age_mae_years": {
+    "value": 1.9633940581228682,
+    "ci95": [
+     1.8400211640314157,
+     2.095672614308777
+    ]
+   },
+   "rate_rhythm_adherence": {
+    "value": 0.7524481002741873,
+    "ci95": [
+     0.6909954347454349,
+     0.8125489349483355
+    ]
+   },
+   "false_early_beats_normal": {
+    "value": 0.5539906103286385,
+    "ci95": [
+     0.481981981981982,
+     0.6197201437793427
+    ]
+   }
+  },
+  "DiffuSETS": {
+   "age_centile_bias": {
+    "value": 0.2290882534450562,
+    "ci95": [
+     0.20093951331464735,
+     0.2631711983842184
+    ]
+   },
+   "real_vs_generated_auroc": {
+    "value": 0.9740744205627149,
+    "ci95": [
+     0.9659162806592896,
+     0.9815037210236188
+    ]
+   },
+   "age_mae_years": {
+    "value": 2.947731387742905,
+    "ci95": [
+     2.7294577136083604,
+     3.1861987809739394
+    ]
+   },
+   "rate_rhythm_adherence": {
+    "value": 0.6703877790834312,
+    "ci95": [
+     0.5891421118000273,
+     0.7553583907725967
+    ]
+   },
+   "false_early_beats_normal": {
+    "value": 0.5915492957746479,
+    "ci95": [
+     0.4743243243243243,
+     0.7090961945031712
+    ]
+   }
+  },
+  "SE-Diff": {
+   "age_centile_bias": {
+    "value": 0.40468516087133216,
+    "ci95": [
+     0.38284374404724164,
+     0.41316692227832574
+    ]
+   },
+   "real_vs_generated_auroc": {
+    "value": 0.9999766120167458,
+    "ci95": [
+     0.9999191520148907,
+     1.0
+    ]
+   },
+   "age_mae_years": {
+    "value": 3.7048606268477737,
+    "ci95": [
+     3.494414162910877,
+     3.9196254947005285
+    ]
+   },
+   "rate_rhythm_adherence": {
+    "value": 0.24324324324324326,
+    "ci95": [
+     0.18115942028985507,
+     0.3086506450270495
+    ]
+   },
+   "false_early_beats_normal": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "arm": "Bfix",
+   "versus": "B",
+   "measures": {
+    "age_centile_bias": {
+     "difference": 0.034150342009175036,
+     "ci95": [
+      -0.00373667193697968,
+      0.055995174993887106
+     ],
+     "better_in_every_seed": false,
+     "verdict": "no clear difference"
+    },
+    "real_vs_generated_auroc": {
+     "difference": -0.0880671350980815,
+     "ci95": [
+      -0.11152363482624404,
+      -0.06555638504471023
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "age_mae_years": {
+     "difference": 0.19488703359666437,
+     "ci95": [
+      0.04552261754605796,
+      0.3372666410584862
+     ],
+     "better_in_every_seed": false,
+     "verdict": "worse"
+    },
+    "rate_rhythm_adherence": {
+     "difference": -0.04965835400618002,
+     "ci95": [
+      -0.1202600765938282,
+      0.016371419676214187
+     ],
+     "better_in_every_seed": false,
+     "verdict": "no clear difference"
+    },
+    "false_early_beats_normal": {
+     "difference": -0.272300469483568,
+     "ci95": [
+      -0.39558730158730154,
+      -0.14285714285714285
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    }
+   },
+   "overall": "mixed"
+  },
+  {
+   "arm": "Bfix",
+   "versus": "A28",
+   "measures": {
+    "age_centile_bias": {
+     "difference": -0.0180353305634003,
+     "ci95": [
+      -0.0466963647140659,
+      0.011079600451672106
+     ],
+     "better_in_every_seed": true,
+     "verdict": "no clear difference"
+    },
+    "real_vs_generated_auroc": {
+     "difference": -0.10477005313879206,
+     "ci95": [
+      -0.12768855749668498,
+      -0.08237510178101234
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "age_mae_years": {
+     "difference": 0.033217226393463806,
+     "ci95": [
+      -0.1251658825655326,
+      0.18534346849876748
+     ],
+     "better_in_every_seed": false,
+     "verdict": "no clear difference"
+    },
+    "rate_rhythm_adherence": {
+     "difference": 0.13600557078817943,
+     "ci95": [
+      0.05293306616833077,
+      0.21833382166099788
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "false_early_beats_normal": {
+     "difference": -0.3380281690140845,
+     "ci95": [
+      -0.4541172595520423,
+      -0.21642513990074974
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    }
+   },
+   "overall": "better"
+  },
+  {
+   "arm": "Bfix",
+   "versus": "DiffuSETS",
+   "measures": {
+    "age_centile_bias": {
+     "difference": -0.10741560059313664,
+     "ci95": [
+      -0.14992004726012823,
+      -0.06572543399855198
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "real_vs_generated_auroc": {
+     "difference": -0.12961588734917484,
+     "ci95": [
+      -0.1530839002454724,
+      -0.10739991144573864
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "age_mae_years": {
+     "difference": -0.951120103226573,
+     "ci95": [
+      -1.1899536714919914,
+      -0.7227493153436981
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "rate_rhythm_adherence": {
+     "difference": 0.21806589197893556,
+     "ci95": [
+      0.1272953165516604,
+      0.30651342289507166
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "false_early_beats_normal": {
+     "difference": -0.3755868544600939,
+     "ci95": [
+      -0.5315517009546861,
+      -0.21739130434782616
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    }
+   },
+   "overall": "better"
+  },
+  {
+   "arm": "Bfix",
+   "versus": "SE-Diff",
+   "measures": {
+    "age_centile_bias": {
+     "difference": -0.2830125080194126,
+     "ci95": [
+      -0.3067149307291823,
+      -0.24498162876294483
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "real_vs_generated_auroc": {
+     "difference": -0.15551807880320578,
+     "ci95": [
+      -0.17880278909201136,
+      -0.13317830569008834
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "age_mae_years": {
+     "difference": -1.7082493423314418,
+     "ci95": [
+      -1.9594039938505687,
+      -1.4590867600171733
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "rate_rhythm_adherence": {
+     "difference": 0.6452104278191235,
+     "ci95": [
+      0.5654340019263997,
+      0.7245044416670875
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "false_early_beats_normal": {
+     "difference": -0.784037558685446,
+     "ci95": [
+      -0.8763585607940446,
+      -0.6885773461431357
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    }
+   },
+   "overall": "better"
+  },
+  {
+   "arm": "B",
+   "versus": "A28",
+   "measures": {
+    "age_centile_bias": {
+     "difference": -0.05218567257257534,
+     "ci95": [
+      -0.06136352054924397,
+      -0.02473310089435812
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "real_vs_generated_auroc": {
+     "difference": -0.016702918040710557,
+     "ci95": [
+      -0.027280376155265507,
+      -0.006126181492928919
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "age_mae_years": {
+     "difference": -0.16166980720320057,
+     "ci95": [
+      -0.27338859089741924,
+      -0.04639732675518792
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "rate_rhythm_adherence": {
+     "difference": 0.18566392479435945,
+     "ci95": [
+      0.11970249316882406,
+      0.25006426494042594
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "false_early_beats_normal": {
+     "difference": -0.06572769953051649,
+     "ci95": [
+      -0.16901758811575934,
+      0.04102564102564099
+     ],
+     "better_in_every_seed": true,
+     "verdict": "no clear difference"
+    }
+   },
+   "overall": "better"
+  }
+ ]
+}

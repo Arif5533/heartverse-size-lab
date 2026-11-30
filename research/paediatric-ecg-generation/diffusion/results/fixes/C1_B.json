@@ -1,0 +1,20 @@
+{
+ "name": "C1",
+ "run": "runs/B",
+ "mode": "siminit",
+ "t_start": 0.9,
+ "guidance": 1.5,
+ "steps": 50,
+ "subset": "tune",
+ "n": 497,
+ "age_centile_bias": 0.14077357986448105,
+ "real_vs_generated_auroc": 0.8891576157648283,
+ "age_mae_years": 1.9932233500123604,
+ "rate_rhythm_adherence": 0.933854907539118,
+ "false_early_beats_normal": 0.2289156626506024,
+ "rmssd_median_centile_normal": 0.6815488487057522,
+ "pac_a_like": 0.55,
+ "pac_v_like": 0.0,
+ "pvc_a_like": 0.6923076923076923,
+ "pvc_v_like": 0.5
+}

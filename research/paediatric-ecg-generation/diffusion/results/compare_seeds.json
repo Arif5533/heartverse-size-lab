@@ -1,0 +1,649 @@
+{
+ "n_records": 1004,
+ "n_patients": 828,
+ "seeds": [
+  20261028,
+  1,
+  2
+ ],
+ "n_boot": 2000,
+ "real_reference": {
+  "age_centile_bias": 0.02297732127518614,
+  "real_vs_generated_auroc": NaN,
+  "age_mae_years": 2.036145188888135,
+  "rate_rhythm_adherence": 0.8275690999291283,
+  "false_early_beats_normal": 0.08441558441558442
+ },
+ "arms": {
+  "A20": {
+   "age_centile_bias": {
+    "mean_over_seeds": 0.13193730466979645,
+    "per_seed": [
+     0.13720807141768823,
+     0.1304437574117242,
+     0.1281600851799769
+    ],
+    "ci95": [
+     0.12319790903699812,
+     0.14250661923156835
+    ]
+   },
+   "real_vs_generated_auroc": {
+    "mean_over_seeds": 0.9515133080452641,
+    "per_seed": [
+     0.944576981495177,
+     0.9552468767643996,
+     0.9547160658762156
+    ],
+    "ci95": [
+     0.9422534055881358,
+     0.9594335374490921
+    ]
+   },
+   "age_mae_years": {
+    "mean_over_seeds": 2.051321057250781,
+    "per_seed": [
+     2.142603329582272,
+     2.009389343267766,
+     2.001970498902305
+    ],
+    "ci95": [
+     1.9632215170495362,
+     2.1378199260000366
+    ]
+   },
+   "rate_rhythm_adherence": {
+    "mean_over_seeds": 0.7020080321285139,
+    "per_seed": [
+     0.6510630758327427,
+     0.6813253012048193,
+     0.7736357193479801
+    ],
+    "ci95": [
+     0.6653023854666105,
+     0.7390414136770587
+    ]
+   },
+   "false_early_beats_normal": {
+    "mean_over_seeds": 0.6212121212121212,
+    "per_seed": [
+     0.6103896103896104,
+     0.6168831168831169,
+     0.6363636363636364
+    ],
+    "ci95": [
+     0.5765718843843843,
+     0.6666666666666666
+    ]
+   }
+  },
+  "A28": {
+   "age_centile_bias": {
+    "mean_over_seeds": 0.1359925098584415,
+    "per_seed": [
+     0.1375846609001515,
+     0.12390037017789915,
+     0.14649249849727386
+    ],
+    "ci95": [
+     0.12854490013875786,
+     0.14715786716291684
+    ]
+   },
+   "real_vs_generated_auroc": {
+    "mean_over_seeds": 0.9464908165077547,
+    "per_seed": [
+     0.9471485316220151,
+     0.9415471845154312,
+     0.950776733385818
+    ],
+    "ci95": [
+     0.9375316139160917,
+     0.9548114632986561
+    ]
+   },
+   "age_mae_years": {
+    "mean_over_seeds": 2.001453654936025,
+    "per_seed": [
+     2.112422438825337,
+     1.9123396820015317,
+     1.9795988439812067
+    ],
+    "ci95": [
+     1.9152113226816472,
+     2.094214935025013
+    ]
+   },
+   "rate_rhythm_adherence": {
+    "mean_over_seeds": 0.7480510276399716,
+    "per_seed": [
+     0.723210489014883,
+     0.7772856130403969,
+     0.7436569808646349
+    ],
+    "ci95": [
+     0.7099460847716766,
+     0.7852344017210551
+    ]
+   },
+   "false_early_beats_normal": {
+    "mean_over_seeds": 0.5606060606060606,
+    "per_seed": [
+     0.525974025974026,
+     0.5714285714285714,
+     0.5844155844155844
+    ],
+    "ci95": [
+     0.5163767048245116,
+     0.6067877066380061
+    ]
+   }
+  },
+  "B": {
+   "age_centile_bias": {
+    "mean_over_seeds": 0.08299330895712594,
+    "per_seed": [
+     0.08607549040258887,
+     0.08184869672254062,
+     0.08105573974624833
+    ],
+    "ci95": [
+     0.077194656760591,
+     0.10072658451005696
+    ]
+   },
+   "real_vs_generated_auroc": {
+    "mean_over_seeds": 0.9331307504512886,
+    "per_seed": [
+     0.9367122329047084,
+     0.9296397245349938,
+     0.9330402939141637
+    ],
+    "ci95": [
+     0.9218899095149734,
+     0.9431179676604935
+    ]
+   },
+   "age_mae_years": {
+    "mean_over_seeds": 1.803398528825671,
+    "per_seed": [
+     1.851471000321031,
+     1.705067361180803,
+     1.8536572249751795
+    ],
+    "ci95": [
+     1.7277387891407527,
+     1.8796365457886952
+    ]
+   },
+   "rate_rhythm_adherence": {
+    "mean_over_seeds": 0.9323411292227735,
+    "per_seed": [
+     0.9195960311835578,
+     0.9432671863926294,
+     0.9341601700921333
+    ],
+    "ci95": [
+     0.9057210917312661,
+     0.9548816530179328
+    ]
+   },
+   "false_early_beats_normal": {
+    "mean_over_seeds": 0.4350649350649351,
+    "per_seed": [
+     0.4155844155844156,
+     0.4805194805194805,
+     0.4090909090909091
+    ],
+    "ci95": [
+     0.3909446649029982,
+     0.4799102889806287
+    ]
+   }
+  },
+  "Bt": {
+   "age_centile_bias": {
+    "mean_over_seeds": 0.0874272807856561,
+    "per_seed": [
+     0.08339649865917234,
+     0.09755718838795915,
+     0.08132815530983684
+    ],
+    "ci95": [
+     0.08135716320415183,
+     0.10225713720063044
+    ]
+   },
+   "real_vs_generated_auroc": {
+    "mean_over_seeds": 0.9435981953755171,
+    "per_seed": [
+     0.946219115553753,
+     0.9397132030759199,
+     0.9448622674968786
+    ],
+    "ci95": [
+     0.9334656198469219,
+     0.9521542205482114
+    ]
+   },
+   "age_mae_years": {
+    "mean_over_seeds": 1.7746664731294208,
+    "per_seed": [
+     1.7487287310173987,
+     1.7884543787962073,
+     1.7868163095746568
+    ],
+    "ci95": [
+     1.7040254247557622,
+     1.848788934766313
+    ]
+   },
+   "rate_rhythm_adherence": {
+    "mean_over_seeds": 0.9125442948263642,
+    "per_seed": [
+     0.9015237420269313,
+     0.8982990786676116,
+     0.9378100637845499
+    ],
+    "ci95": [
+     0.8825790198976519,
+     0.9376233964567856
+    ]
+   },
+   "false_early_beats_normal": {
+    "mean_over_seeds": 0.4696969696969697,
+    "per_seed": [
+     0.474025974025974,
+     0.43506493506493504,
+     0.5
+    ],
+    "ci95": [
+     0.4232795530492899,
+     0.5143501485296924
+    ]
+   }
+  },
+  "As": {
+   "age_centile_bias": {
+    "mean_over_seeds": 0.13306608522448582,
+    "per_seed": [
+     0.12174403256965974,
+     0.13487093771595435,
+     0.1425832853878434
+    ],
+    "ci95": [
+     0.12191184716923814,
+     0.14447435139872297
+    ]
+   },
+   "real_vs_generated_auroc": {
+    "mean_over_seeds": 0.9472128120916202,
+    "per_seed": [
+     0.9440421944954712,
+     0.9475789456942689,
+     0.9500172960851206
+    ],
+    "ci95": [
+     0.9379854739015054,
+     0.955258348060493
+    ]
+   },
+   "age_mae_years": {
+    "mean_over_seeds": 2.0733637319008817,
+    "per_seed": [
+     1.9898378374188057,
+     2.102003141848982,
+     2.1282502164348567
+    ],
+    "ci95": [
+     1.9911231451611353,
+     2.1560930414781714
+    ]
+   },
+   "rate_rhythm_adherence": {
+    "mean_over_seeds": 0.7253130167729743,
+    "per_seed": [
+     0.7408575478384125,
+     0.7204110559886605,
+     0.7146704464918497
+    ],
+    "ci95": [
+     0.6871518811475188,
+     0.7613611759310857
+    ]
+   },
+   "false_early_beats_normal": {
+    "mean_over_seeds": 0.5108225108225107,
+    "per_seed": [
+     0.5454545454545454,
+     0.4805194805194805,
+     0.5064935064935064
+    ],
+    "ci95": [
+     0.45976654529877925,
+     0.5615145271395271
+    ]
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "arm": "B",
+   "versus": "A28",
+   "question": "primary: full method vs compute-matched age-only",
+   "measures": {
+    "age_centile_bias": {
+     "difference": -0.05299920090131556,
+     "ci95": [
+      -0.06369649942477401,
+      -0.034448934626518865
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "real_vs_generated_auroc": {
+     "difference": -0.013360066056466113,
+     "ci95": [
+      -0.02108550883028331,
+      -0.0064656607750376216
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "age_mae_years": {
+     "difference": -0.19805512611035403,
+     "ci95": [
+      -0.2859016883670235,
+      -0.11090449126175932
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "rate_rhythm_adherence": {
+     "difference": 0.1842901015828019,
+     "ci95": [
+      0.1429957949902743,
+      0.22219781746982814
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "false_early_beats_normal": {
+     "difference": -0.12554112554112545,
+     "ci95": [
+      -0.18881651884700665,
+      -0.05935697548666188
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    }
+   },
+   "overall": "better"
+  },
+  {
+   "arm": "B",
+   "versus": "A20",
+   "question": "B vs original A",
+   "measures": {
+    "age_centile_bias": {
+     "difference": -0.04894399571267051,
+     "ci95": [
+      -0.060121049737328985,
+      -0.029825541256421013
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "real_vs_generated_auroc": {
+     "difference": -0.018382557593975557,
+     "ci95": [
+      -0.025715522783365585,
+      -0.011352658718242316
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "age_mae_years": {
+     "difference": -0.2479225284251101,
+     "ci95": [
+      -0.33504643503093406,
+      -0.16031187623763204
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "rate_rhythm_adherence": {
+     "difference": 0.23033309709425953,
+     "ci95": [
+      0.18725745548739653,
+      0.27057267056716605
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "false_early_beats_normal": {
+     "difference": -0.18614718614718612,
+     "ci95": [
+      -0.2500132696390658,
+      -0.12257332824330355
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    }
+   },
+   "overall": "better"
+  },
+  {
+   "arm": "Bt",
+   "versus": "A20",
+   "question": "profile targets alone (20k vs 20k)",
+   "measures": {
+    "age_centile_bias": {
+     "difference": -0.04451002388414034,
+     "ci95": [
+      -0.05546201089935683,
+      -0.027456295634663997
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "real_vs_generated_auroc": {
+     "difference": -0.007915112669746982,
+     "ci95": [
+      -0.014318641946054289,
+      -0.0019683459464874308
+     ],
+     "better_in_every_seed": false,
+     "verdict": "no clear difference"
+    },
+    "age_mae_years": {
+     "difference": -0.27665458412136035,
+     "ci95": [
+      -0.36152108446054876,
+      -0.19401665584013908
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "rate_rhythm_adherence": {
+     "difference": 0.2105362626978503,
+     "ci95": [
+      0.16907033603143548,
+      0.2510275530873969
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "false_early_beats_normal": {
+     "difference": -0.1515151515151515,
+     "ci95": [
+      -0.21367924528301882,
+      -0.0870402415227717
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    }
+   },
+   "overall": "better"
+  },
+  {
+   "arm": "As",
+   "versus": "A28",
+   "question": "simulator pretraining alone (28k vs 28k)",
+   "measures": {
+    "age_centile_bias": {
+     "difference": -0.0029264246339556765,
+     "ci95": [
+      -0.018733122573039246,
+      0.008617841841315803
+     ],
+     "better_in_every_seed": false,
+     "verdict": "no clear difference"
+    },
+    "real_vs_generated_auroc": {
+     "difference": 0.0007219955838655423,
+     "ci95": [
+      -0.003538710216330182,
+      0.004657995447113586
+     ],
+     "better_in_every_seed": false,
+     "verdict": "no clear difference"
+    },
+    "age_mae_years": {
+     "difference": 0.07191007696485663,
+     "ci95": [
+      0.0033764140890955256,
+      0.1472287099349719
+     ],
+     "better_in_every_seed": false,
+     "verdict": "worse"
+    },
+    "rate_rhythm_adherence": {
+     "difference": -0.022738010866997227,
+     "ci95": [
+      -0.0649792568542568,
+      0.015817094431810206
+     ],
+     "better_in_every_seed": false,
+     "verdict": "no clear difference"
+    },
+    "false_early_beats_normal": {
+     "difference": -0.04978354978354982,
+     "ci95": [
+      -0.12025609470229731,
+      0.02027371759514616
+     ],
+     "better_in_every_seed": false,
+     "verdict": "no clear difference"
+    }
+   },
+   "overall": "not better"
+  },
+  {
+   "arm": "B",
+   "versus": "Bt",
+   "question": "adding simulator pretraining to targets",
+   "measures": {
+    "age_centile_bias": {
+     "difference": -0.00443397182853017,
+     "ci95": [
+      -0.014462180119967872,
+      0.008639150212649178
+     ],
+     "better_in_every_seed": false,
+     "verdict": "no clear difference"
+    },
+    "real_vs_generated_auroc": {
+     "difference": -0.010467444924228575,
+     "ci95": [
+      -0.015462932675388225,
+      -0.005653280389822032
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "age_mae_years": {
+     "difference": 0.028732055696250258,
+     "ci95": [
+      -0.0309652925070233,
+      0.09186950544106497
+     ],
+     "better_in_every_seed": false,
+     "verdict": "no clear difference"
+    },
+    "rate_rhythm_adherence": {
+     "difference": 0.019796834396409224,
+     "ci95": [
+      -0.011117516041176376,
+      0.04689676786516599
+     ],
+     "better_in_every_seed": false,
+     "verdict": "no clear difference"
+    },
+    "false_early_beats_normal": {
+     "difference": -0.034632034632034625,
+     "ci95": [
+      -0.0916680648769575,
+      0.022638677490275646
+     ],
+     "better_in_every_seed": false,
+     "verdict": "no clear difference"
+    }
+   },
+   "overall": "mixed"
+  },
+  {
+   "arm": "B",
+   "versus": "As",
+   "question": "adding targets to simulator pretraining",
+   "measures": {
+    "age_centile_bias": {
+     "difference": -0.050072776267359884,
+     "ci95": [
+      -0.06057446425498846,
+      -0.029080651110527527
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "real_vs_generated_auroc": {
+     "difference": -0.014082061640331656,
+     "ci95": [
+      -0.02203117833619202,
+      -0.006715860086514153
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "age_mae_years": {
+     "difference": -0.26996520307521066,
+     "ci95": [
+      -0.35557695285165875,
+      -0.18734923834862086
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "rate_rhythm_adherence": {
+     "difference": 0.20702811244979913,
+     "ci95": [
+      0.16250512548078336,
+      0.24978827369840836
+     ],
+     "better_in_every_seed": true,
+     "verdict": "better"
+    },
+    "false_early_beats_normal": {
+     "difference": -0.07575757575757563,
+     "ci95": [
+      -0.13853208834960662,
+      -0.004861075663995395
+     ],
+     "better_in_every_seed": false,
+     "verdict": "no clear difference"
+    }
+   },
+   "overall": "better"
+  }
+ ]
+}
