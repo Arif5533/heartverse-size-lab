@@ -1,0 +1,37 @@
+8e09c80fe8e77cd5eb75524c30daa621860160d133df6ca065aed67429802406  results/fixes/C0_B.json
+665358d28e133713423480f784aae74ad143a2cda81992f8ee472db340239232  results/fixes/C1_B.json
+aad2998c7e8d0870ccc5c2edb405ddd86eb2955c8cf54c25c2689400b5d24dcc  results/fixes/C2_B.json
+c1fd05cdd2ce4ac9adb1e6ecbf7c153a3cc21447713ef81c3fc52772f497c242  results/fixes/C3_B.json
+2501de8daacdd735f5d47e7334f34d250edd7c99114f26220f707d5b27b88c09  results/fixes/C4_B.json
+6185c8462d336361ae12e64e8586fe217854df7bfdc39ac2089a0adc1c4ed58f  results/fixes/C5_B.json
+dc1390929f1ebb8ea037da91522fe302bb36427aefa60ce4a9a7a8d98404c935  results/fixes/C6_B.json
+80475aa6a897bba00b2f0bd9cf22388e410ba3815ebefb933f3717d720917de2  results/fixes/FINAL_B.npy
+a1c26bb55744c7e8a6cf034a807bcd58ccf548e8af8c1f35afb163d190e8a6a6  results/fixes/FINAL_B_s1.npy
+8124aa2315779189d56d21f6d906b11a255d1439386c849f5a7532fa94c8703b  results/fixes/FINAL_B_s2.npy
+6bf19a55cf986c9873089d33299077d41a8a4e12c16b301b5a8c3a3218a7aad7  results/fixes/FINAL_C2_B.json
+0d1ccea911d238bf5a1db6a31825618b5181df49be25041cc2fde7ceb03e93be  results/fixes/FINAL_C2_B_s1.json
+4dd76cd85d832b3e3ca70ba079badf03cd175028a6a208abc9bc2b190653cd27  results/fixes/FINAL_C2_B_s2.json
+78410660673c30a0e3d74bb2ed9c43cf943e2e88c0a0cfb50062b93ee9a3aa12  results/fixes/selection.json
+neurokit2 0.2.10
+== C0 Wed Nov 18 09:43:30 UTC 2026
+   exit 0 Wed Nov 18 09:43:58 UTC 2026
+== C1 Wed Nov 18 09:43:58 UTC 2026
+   exit 0 Wed Nov 18 09:44:29 UTC 2026
+== C2 Wed Nov 18 09:44:29 UTC 2026
+   exit 0 Wed Nov 18 09:44:58 UTC 2026
+== C3 Wed Nov 18 09:44:58 UTC 2026
+   exit 0 Wed Nov 18 09:45:29 UTC 2026
+== C4 Wed Nov 18 09:45:29 UTC 2026
+   exit 0 Wed Nov 18 09:45:59 UTC 2026
+== C5 Wed Nov 18 09:45:59 UTC 2026
+   exit 0 Wed Nov 18 09:46:27 UTC 2026
+== C6 Wed Nov 18 09:46:27 UTC 2026
+   exit 0 Wed Nov 18 09:47:07 UTC 2026
+SELECTED C2 mean ranks {'C0': 5.2, 'C1': 4.4, 'C2': 2.8, 'C3': 3.6, 'C4': 4.2, 'C5': 3.4, 'C6': 4.4}
+== final B Wed Nov 18 09:47:07 UTC 2026
+   exit 0 Wed Nov 18 09:47:53 UTC 2026
+== final B_s1 Wed Nov 18 09:47:53 UTC 2026
+   exit 0 Wed Nov 18 09:48:38 UTC 2026
+== final B_s2 Wed Nov 18 09:48:38 UTC 2026
+   exit 0 Wed Nov 18 09:49:25 UTC 2026
+ALL DONE Wed Nov 18 09:49:25 UTC 2026

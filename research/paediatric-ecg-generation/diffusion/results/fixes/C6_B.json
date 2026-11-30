@@ -1,0 +1,20 @@
+{
+ "name": "C6",
+ "run": "runs/B",
+ "mode": "default",
+ "t_start": 1.0,
+ "guidance": 1.5,
+ "steps": 100,
+ "subset": "tune",
+ "n": 497,
+ "age_centile_bias": 0.07885600613072295,
+ "real_vs_generated_auroc": 0.9154037125981697,
+ "age_mae_years": 1.899587023018659,
+ "rate_rhythm_adherence": 0.8928772522522522,
+ "false_early_beats_normal": 0.4457831325301205,
+ "rmssd_median_centile_normal": 0.9333377500953219,
+ "pac_a_like": 0.5,
+ "pac_v_like": 0.0,
+ "pvc_a_like": 0.46153846153846156,
+ "pvc_v_like": 0.23076923076923078
+}

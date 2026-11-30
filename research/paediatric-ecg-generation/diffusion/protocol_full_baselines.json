@@ -1,0 +1,366 @@
+{
+ "locked_utc": null,
+ "status": "DRAFT, not locked. Revised 2026-11-30 after method development on development data (see method_update_2026_11_30); the arm list and claim below that section are partly superseded and must be rewritten before lock. Nothing has been computed on the ZZU hold-out or the external set.",
+ "question": "Does developmental knowledge (Stage 1 age-profile targets + simulator pretraining) make a diffusion generator produce ECGs that are closer to real children's ECGs of the requested age than (a) the same model without that knowledge, (b) the same model given real-donor targets instead of profile-derived ones, (c) the VCG simulator alone, and (d) published ECG diffusion models trained from scratch, fine-tuned from adult weights, given our targets, or used as-is? Scope: ZZU population, ages 1-14, rhythm-level conditions.",
+ "method_update_2026_11_30": {
+  "summary": "Method development on development data only (gen_train for fitting and calibration, gen_val for exploratory scoring; pods 1-3, about $2.00). The design changed materially; this section records it so the final protocol can be rewritten from it.",
+  "findings": [
+   "About 12% of real ZZU ECGs (36% at ages 1-2) contain artifacts above 5 mV despite bSQI >= 0.9; they inflated the original per-lead scale 1.6-3.5x, dominated the training loss, and distort feature measurements (e.g. positive T in V1: 22% vs 8% in toddlers).",
+   "The original B's Stage 1 strict-normal profile targets made it worse than A28 on embedding distance, mainly for the 68% of requests with other findings; real-donor targets were far better. The original 'developmental profiles help' claim is not supported.",
+   "Irregular rhythm was the main give-away of the original models (RMSSD 2x real; 37-55% false early beats)."
+  ],
+  "current_model": {
+   "network": "SkelUNet (full/method/train_star.py): the original U-Net + 4 input channels (beat times by type: normal/PAC/PVC, and an artifact flag); robust per-lead scale from artifact-free gen_train; signals clipped at +-5 mV; arm B* gets the 8 interval/axis targets + 6 amplitude targets (T V1, R V1, S V1, R V6, S V6, T V5) and simulator pretraining; arm A* gets no targets.",
+   "prior": "Population prior (full/method/popprior.py): for each request, new targets and a new rhythm drawn from a model of clean gen_train children with the same labels and nearby age (Gaussian copula with local empirical marginals; breathing-linked RR series; PVC/PAC counts and coupling from pooled statistics). No individual child's values are reused.",
+   "sampling": "DDIM 50 steps, classifier-free guidance 1.5, beat-type guidance 1.0, artifact flag 0.",
+   "checkpoints": "full/method/pod1/runs_star/{A_s0,B_s0}, full/method/pod3/runs_star/Bamp_s0 (one seed each)."
+  },
+  "controls_to_define_before_lock": [
+   "A* (no targets; rhythm source to be decided: population-prior rhythm for parity)",
+   "B* with real-donor targets and rhythm (copying control; privacy risk, not for release)",
+   "B* with Stage 1 profile targets (the original developmental formulation)",
+   "VCG simulator",
+   "original B and A28 (to show the improvement)"
+  ],
+  "rules_to_carry_into_the_final_protocol": [
+   "Artifact rule: an ECG is flagged if any of the 8 independent leads exceeds 5 mV. Primary reference = artifact-free real ECGs; all real ECGs as a sensitivity analysis. Same rule for every arm.",
+   "Limb leads are re-derived from leads I and II for every arm before any measure (models that generate 12 independent leads otherwise violate Einthoven's relation, a trivial tell).",
+   "At least 3 generated samples per request; rhythm and PVC/PAC measures are too noisy with one (n = 50 PVC requests swings by +-0.15).",
+   "Platform-stable random draws (Cholesky x standard normals); the same seed must give the same requests on every machine.",
+   "Baselines get the same heart rates as our model (population-prior draws) and a like-for-like waveform test at 100 Hz.",
+   "Every prior and rhythm setting is fitted or calibrated on gen_train only; gen_val is for exploratory scoring; hold-out and external sets stay untouched until lock + registration."
+  ],
+  "claim_to_rewrite": "Candidate: conditioning a diffusion generator on physiological measurements and beat timing, drawn from an age- and finding-specific population prior fitted to clean real children, yields more realistic and better-labelled paediatric ECGs than label/age conditioning or published ECG generators, without reusing any individual child. The Stage 1 developmental profiles remain as an ablation, not the headline.",
+  "exploratory_results_gen_val": "See full/method/pod1/pod1_results.md, baseline_pilot_results.md and pod3/amp_results.json. One training seed, 1-3 samples, backup encoder (ptbxl_cnn, 100 Hz); gen_val has been reused many times, so none of this is confirmatory.",
+  "open": [
+   "ECG-FM as primary encoder has not been run",
+   "3 training seeds",
+   "LEAD-DM and SSSD-ECG baselines; a faithful DiffuSETS fine-tune (authors' text service was unreachable; label-layer fallback used)",
+   "waveform-level copy check and membership inference",
+   "classifier experiment",
+   "rewrite arms, comparisons and endpoints; then lock and register"
+  ]
+ },
+ "user_decisions_2026_11_29": {
+  "plan": "Revised plan approved: DiffuSETS from scratch, DiffuSETS adult-pretrained + fine-tuned, SSSD-ECG; SE-Diff kept as pilot only.",
+  "downloads": "Published adult models may be downloaded straight onto the RunPod pod (not the Mac); files are checksummed and the hashes recorded here.",
+  "label_text": "For DiffuSETS fine-tuning, fixed label phrases (no patient data) are sent once to the DiffuSETS embedding service.",
+  "test_set": "ZZU 20% hold-out.",
+  "extra_checks": "User approved adding four checks: adult models used as-is, equal tuning budget for baselines, B scored at the baselines' 100 Hz, and an external-validity step.",
+  "external_test": "User approved adding the children (ages 4-14, sinus-rhythm-only labels) of the Shaoxing/Ningbo ecg-arrhythmia database as a secondary external test set, scored on 3 measures.",
+  "holdout_use": "Reuse the hold-out for both studies, with the classifier experiment pre-specified in the same registration.",
+  "encoder": "ECG-FM approved as primary-endpoint encoder; download onto the pod approved.",
+  "simplified_plan": "User approved (2026-11-29): staged plan. Stage 1 = free internal test (B vs A28, B_donor, VCG simulator; Bfix secondary) on development data first; Stage 2 external baselines = DiffuSETS fine-tuned from adult weights + LEAD-DM trained on ZZU (added by the user); Stage 3 = lock, register, one hold-out test. Other baselines set aside.",
+  "core_measures": "User approved cutting to the core (2026-11-29): one primary measure plus two supporting measures; everything else supplementary.",
+  "venue": "Target CHIL 2027 (deadline expected early February 2027, unconfirmed); MLHC as backup.",
+  "baselines_added_back": "User approved adding back SSSD_ECG_finetune and DiffuSETS_scratch (about $16 more)."
+ },
+ "review_2026_11_29": {
+  "source": "Independent adversarial review of the whole project (Nov 29), each main point checked in the code. User approved adding all must-fix items.",
+  "accepted_weaknesses": [
+   "W1 circularity: B gets 8 targets from the Stage 1 profiles that also define age_centile_bias; rate_rhythm_adherence uses the same p98/p2 cut-offs injected by targets.py; B beats real ECGs on age_mae (1.80 vs 2.01) and rate adherence (0.94 vs 0.85), a sign of caricature rather than realism.",
+   "W2 single judge: every measure comes from features.py, whose outputs B was trained on; known biases (QRS ~17% short, early P onset).",
+   "W3 no standard generative metrics and no measure of spread.",
+   "W4 pipeline mismatch: real ECGs measured from raw 500 Hz files (evaluate.py:51,64-65), generated ones are 8 leads at 256 Hz with derived limb leads, upsampled (sample.py:29).",
+   "W5 results undercut 'realistic': AUROC 0.93; 44% false early beats vs 4% real; the VCG simulator beats B on 3 of 5 measures; B is worse than A28 at ages 1-2 on age_centile_bias and AUROC.",
+   "W6 the 'untouched report half' had already been scored in the seeds study and the pilot; all gen_val results are exploratory.",
+   "W7 statistics: no multiplicity control, seed variance not in the CIs, one sample per request, no single primary endpoint.",
+   "W8 SE-Diff is a broken rebuild; baselines get heart rate only, B gets 8 targets.",
+   "W9 self-written JSON locks, nothing in version control, amendments made after outputs were seen.",
+   "W11 external set confounded by site (its real R V6 sits near ZZU's 0th centile)."
+  ]
+ },
+ "open_decisions": {
+  "holdout_use": "DECIDED by the user (2026-11-29): reuse the ZZU hold-out for both this generator study and the classifier experiment. Condition: the classifier experiment (section classifier_experiment) is fully specified and registered together with this protocol, before any hold-out signal is read, so no classifier choice can depend on hold-out generator results.",
+  "second_scorer": "PENDING USER: is a colleague, supervisor or co-author available to run the final scoring?",
+  "clinician_review": "PENDING USER: access to a paediatric cardiologist for blinded review (before submission, not before lock).",
+  "registry": "PENDING USER: OSF or Zenodo account.",
+  "encoder_download": "DECIDED (2026-11-29): user approved downloading ECG-FM onto the pod."
+ },
+ "test_set": {
+  "source": "ZZU hold-out partition (age-profiles/cohort/patient_split.csv, partition == 'holdout'), same inclusion as diffusion/prepare.py: 12-lead, >= 10 s, min bSQI >= 0.9, age 1-14 y, all records of included patients.",
+  "size_at_drafting": "2,426 ECGs from 2,049 patients (counted from metadata only; no signals read).",
+  "processing": "Identical to prepare.py (first 10 s, 0.5 Hz high-pass, 50 Hz notch, 8 independent leads, 256 Hz) and Stage 1 features.py measurements.",
+  "requests": "One generated ECG per hold-out ECG, with the same age, sex and labels. Heart rate and other targets are drawn from the Stage 1 profiles for that age/sex/rhythm, exactly as in the pilot; never from the hold-out record itself.",
+  "reference_models": "The age regressor and real-vs-generated classifier are trained on real gen_train features only, as in evaluate.py.",
+  "use_restriction": "Scoring only. No model, sampler or setting is selected or tuned on hold-out results. The hold-out remains reserved for the later classifier experiment; this second use is reported."
+ },
+ "real_reference_pipeline": {
+  "rule": "Every real ECG used as a reference (gen_train, hold-out, external) goes through the identical path as B's output before any measurement, embedding or classifier: 8 independent leads -> 256 Hz -> float16 -> limb leads derived (limb_from_8) -> 500 Hz. Baseline outputs keep their own native path; B_100Hz covers the resolution difference.",
+  "why": "W4: otherwise a real-vs-generated classifier can detect the pipeline instead of realism."
+ },
+ "arms": {
+  "B": {
+   "role": "ours, primary",
+   "runs": "existing runs/B, runs/B_s1, runs/B_s2 (seeds 20261028, 1, 2) plus 2 new seeds (3, 4) trained with the identical recipe on RunPod (5 seeds total)",
+   "sampling": "guidance 1.5, 50 steps, as locked in protocol_seeds.json"
+  },
+  "Bfix": {
+   "role": "ours, secondary",
+   "runs": "existing runs/Bfix_s20261028, Bfix_s1, Bfix_s2; no retraining",
+   "sampling": "C2 as locked in protocol_fixes.json (simulator start, t_start 0.8)"
+  },
+  "DiffuSETS_scratch": {
+   "role": "baseline: same method trained on children only (added back by the user 2026-11-29)",
+   "code": "github.com/PKUDigitalHealth/DiffuSETS @ c21c74b, adapted exactly as in the pilot (baselines_ext/zzu_baselines.py): ZZU VAE, label vector instead of text embedding, age/sex/heart rate in their condition dict, 12 leads at 102.4 Hz.",
+   "training": "U-Net trained for about 78,000 updates (the paper's update count: 200 epochs of ~800k ECGs at batch 2048), batch 256, their learning rate and schedule. ZZU VAE retrained once (the pilot VAE was not kept).",
+   "seeds": [
+    20261028,
+    1,
+    2
+   ]
+  },
+  "DiffuSETS_finetune": {
+   "role": "baseline: adult-pretrained model fine-tuned on children",
+   "weights": "Published adult DiffuSETS (MIMIC-IV-ECG), MIT licence. Primary: PKUDigitalHealth/DiffuSETS_KT prerequisites.zip (190 MB), which matches the code version above (8192-dim text embeddings from the authors' E-72B service). Fallback: Laiyf/DiffuSETS prerequisites_for_inference.zip (1.49 GB). SHA-256 recorded at download.",
+   "conditioning": "Their text pathway is kept. One fixed phrase per label combination in the training data (37 combinations, built only from the 7 generic label names in the authors' 'A|B' prompt format; no patient data) is embedded once via their service and cached. Age, sex and heart rate as in their condition dict.",
+   "training": "Adult VAE kept frozen; ZZU gen_train encoded with it. U-Net fine-tuned for 20,000 updates (the pilot's fair length), batch 256, learning rate 1e-4, otherwise their loop.",
+   "seeds": [
+    20261028,
+    1,
+    2
+   ]
+  },
+  "SSSD_ECG_finetune": {
+   "role": "baseline: label-conditioned diffusion model, PTB-XL-pretrained, fine-tuned on children (added back by the user 2026-11-29)",
+   "code": "github.com/AI4HealthUOL/SSSD-ECG (MIT licence), commit recorded at lock.",
+   "weights": "Published PTB-XL model (figshare 10.6084/m9.figshare.21922875). If it cannot be obtained or loaded, fall back to training from scratch with the same steps; reported as an amendment.",
+   "conditioning": "Our labels mapped to their PTB-XL label slots (normal -> NORM/SR, sinus_tachycardia -> STACH, sinus_bradycardia -> SBRAD, sinus_arrhythmia -> SARRH, pac -> PAC, pvc -> PVC, other_findings -> new slot). Age and sex added as new embedding rows initialised to zero. Exact slot indices fixed at lock. Note: SSSD-ECG has no native age or sex input; adding them is our adaptation and is reported as such.",
+   "signal": "Their native format: 8 leads (I, II, V1-V6, the same leads as B) at 100 Hz, 1000 samples; upsampled for measurement.",
+   "training": "30,000 fine-tuning steps, their batch size, learning rate 2e-4 and noise schedule.",
+   "seeds": [
+    20261028,
+    1,
+    2
+   ]
+  },
+  "SE-Diff": {
+   "role": "excluded from all claims",
+   "reason": "Pilot failed because our rebuild of its unpublished simulator prior dominated training. Pilot results (gen_val) reported descriptively with that caveat; its weights were not kept, so it cannot be scored on the hold-out. It is not counted as a comparison B 'wins'; pilot numbers appear only in a supplementary table, labelled as a failed reproduction."
+  },
+  "DiffuSETS_adult_asis": {
+   "role": "SET ASIDE (2026-11-29, simplified plan): baseline: adult model used as-is, no children's data (shows whether existing generators already handle children)",
+   "weights": "Same published adult DiffuSETS files as DiffuSETS_finetune, unchanged.",
+   "conditioning": "Same 37 cached label phrases; the hold-out request's age (1-14 y), sex and profile-drawn heart rate in their condition dict. Their adult VAE decoder.",
+   "training": "None.",
+   "seeds": "One run (no training to repeat); generation seed 20261028.",
+   "tuning": "None: their default sampler."
+  },
+  "SSSD_ECG_adult_asis": {
+   "role": "SET ASIDE (2026-11-29, simplified plan): baseline: PTB-XL model used as-is, no children's data",
+   "weights": "Same published PTB-XL SSSD-ECG model as SSSD_ECG_finetune, unchanged.",
+   "conditioning": "Our labels mapped to their PTB-XL label slots as in SSSD_ECG_finetune; other_findings left empty. SSSD-ECG has no age or sex input, so it cannot be asked for an age; reported as such.",
+   "training": "None.",
+   "seeds": "One run; generation seed 20261028.",
+   "tuning": "None: their default sampler."
+  },
+  "A28": {
+   "role": "internal control without developmental knowledge, compute-matched (primary comparator)",
+   "runs": "existing runs/A28_s20261028, A28_s1, A28_s2 plus 2 new seeds (3, 4): 5 seeds total",
+   "sampling": "guidance 1.5, 50 steps, as protocol_seeds.json"
+  },
+  "B_donor": {
+   "role": "control: separates 'a conditioning interface for fiducial targets' from 'developmental knowledge' (primary comparator)",
+   "runs": "The same 5 B checkpoints; no retraining.",
+   "targets": "For each request, the 8 targets are the measured features (features.py) of one real gen_train ECG drawn at random from the same age band (1-2, 3-5, 6-9, 10-14), sex and rhythm label set (falling back to age band + sex if no match); no Stage 1 modelling, no toddler override. Draw seed 20261131.",
+   "reading": "If B is not better than B_donor on the primary endpoint, the paper may claim only that fiducial conditioning helps, not that the Stage 1 developmental model does."
+  },
+  "VCG_simulator": {
+   "role": "the Stage 2 simulator alone (primary comparator)",
+   "runs": "vcg-simulator/simulate.py for the same requests, 3 draws per request (seeds 20261128+k).",
+   "note": "Bfix (simulator start) is also compared with it directly."
+  },
+  "DiffuSETS_targets": {
+   "role": "SET ASIDE (2026-11-29, simplified plan): baseline + our knowledge: tests whether Stage 1 targets help a different architecture",
+   "code": "DiffuSETS_scratch with the same 8 Stage 1 targets as B, appended to its condition vector (same encoding as B); at generation targets drawn by targets.py exactly as for B.",
+   "training": "As DiffuSETS_scratch (about 78,000 updates), same ZZU VAE.",
+   "seeds": [
+    20261028,
+    1,
+    2
+   ]
+  },
+  "LEAD_DM": {
+   "role": "external baseline: a modern latent diffusion model conditioned on diagnostic label, age and sex, designed for diversity (added by the user 2026-11-29)",
+   "code": "github.com/rtekin-lab/LEAD-DM (MIT, R. Tekin 2026; commit recorded at lock). Unpublished at drafting (journal/DOI 'to be added').",
+   "training": "Trained from scratch on ZZU gen_train with the authors' 4-stage pipeline and settings unchanged (lead-grouped autoencoder, then latent diffusion; DDIM 250 steps; their guidance weight for the closest dataset, PTB-XL 1.25). Labels = our 7 rhythm labels; age and sex as in their preprocessing. 100 Hz, 10 s; upsampled to 500 Hz for measurement.",
+   "weights": "No published weights at drafting (Zenodo DOI 'to be added'); not needed because it is trained per dataset.",
+   "seeds": [
+    20261028,
+    1,
+    2
+   ],
+   "tuning": "Same pre-specified budget as the other baselines: their checkpoints at 50/75/100% of training; their sampler.",
+   "cost": "Estimated a few GPU-hours per seed on an RTX 4090 (authors: ~16 h on a 4 GB laptop GPU), about $10 for 3 seeds."
+  }
+ },
+ "baseline_tuning": {
+  "why": "B's sampling was tuned (7 configurations, protocol_fixes.json); the baselines get a comparable, pre-specified budget so the comparison is not tuned for one side only.",
+  "data": "Full gen_val (1,004 ECGs, development data). Never the hold-out.",
+  "configs": {
+   "SSSD_ECG_finetune (3)": "checkpoint at 50%, 75% or 100% of training, their sampler. Their default is 100%.",
+   "DiffuSETS_scratch, DiffuSETS_finetune and DiffuSETS_targets (6 each)": "checkpoint at 50%, 75% or 100% of training x sampler {their DDPM, 1000 steps; DDIM, 100 steps}. Their default is 100% + DDPM 1000."
+  },
+  "selection_rule": "As protocol_fixes.json: with seed 20261028, rank each configuration on the primary endpoint computed on gen_val (real gen_val as reference) and choose the lowest, ties broken by the waveform-level AUROC. The choice must beat the model's default, otherwise the default is kept. The chosen configuration is then used for all 3 seeds on the hold-out.",
+  "not_tuned": "B, Bfix, B_donor and A28 keep their already-locked settings. The as-is adult arms and the VCG simulator use defaults.",
+  "measurement": "May run on the pod with the Mac's pinned package versions, after a check that it reproduces the Mac's measurements exactly on 40 records."
+ },
+ "primary_endpoint": {
+  "name": "age_conditional_frechet_distance",
+  "definition": "Fréchet distance between generated and real hold-out ECGs in the embedding of a frozen, independently pretrained ECG encoder, computed separately within each age band (1-2, 3-5, 6-9, 10-14) after PCA to 32 dimensions (PCA fitted on real gen_train embeddings only), then averaged over the 4 bands with equal weight. Lower is better.",
+  "why_this_one": "Independent of the Stage 1 profiles (not circular), independent of features.py (not the training signal), sensitive to spread as well as location, and age-specific because it is computed within age bands.",
+  "encoder": {
+   "primary": "ECG-FM (bowang-lab), self-supervised pretrained checkpoint mimic_iv_ecg_physionet_pretrained.pt (Hugging Face wanglab/ecg-fm, MIT licence for code and weights, about 1.09 GB, no access form), loaded with fairseq-signals. Not the MIMIC fine-tuned checkpoint.",
+   "why": "Public weights and licence; pretrained on PhysioNet 2021 (CPSC, CPSC-Extra, PTB-XL, Georgia, Ningbo, Chapman) and MIMIC-IV-ECG; published 2024, before the ZZU database (2025), and ZZU is not among its listed datasets.",
+   "input_and_embedding": "12 leads in the order I, II, III, aVR, aVL, aVF, V1-V6 at 500 Hz, z-score standardised as in the authors' pipeline, split into two non-overlapping 5 s segments; embedding = mean over time of encoder_out (768-d, ignoring zeros), averaged over the two segments. Real and generated ECGs go through exactly the same steps (after the round trip in real_reference_pipeline).",
+   "caveat": "Its pretraining includes Ningbo and Chapman ECGs, which come from the same hospitals as the external set (possibly overlapping recordings, unlabelled use). Embedding metrics on the external set are therefore descriptive only, as already specified. No pediatric-specific pretraining is reported.",
+   "sensitivity": "The frozen PTB-XL older-adult CNN in experiments/external-young-adult/frozen (128-d embedding, 100 Hz input, trained without any ZZU data). HuBERT-ECG was considered but not used: CC BY-NC licence and its pretraining dataset list could not be confirmed to exclude ZZU.",
+   "download": "APPROVED by the user (2026-11-29): download onto the RunPod pod only, when the study runs; sha256 recorded at download.",
+   "where_run": "Embeddings computed on the pod GPU (about 25 arms x 3 samples x ~3,700 ECGs x 2 segments); only the 768-d embeddings are brought back."
+  },
+  "sizes": "Hold-out ECGs per band at drafting: 1-2 y 152, 3-5 y 395, 6-9 y 706, 10-14 y 1,173."
+ },
+ "secondary_measures": {
+  "supporting": [
+   "PRDC recall (variety) and precision, per age band, in the primary embedding",
+   "Waveform-level real-vs-generated AUROC (full/wave_full.py, cross-fitted by patient)"
+  ],
+  "supplementary_only": [
+   "Primary endpoint with the sensitivity encoder (ptbxl_cnn)",
+   "Feature W1 per age band with features.py and with the neurokit dwt delineator",
+   "Centile KS, heart-rate W1, train-on-synthetic age error",
+   "The original five measures (Stage 1-referenced, partly circular for B)"
+  ],
+  "rule": "Claims rest on the primary endpoint; the two supporting measures explain it. Supplementary measures appear in one supplementary table and are never used alone for a claim."
+ },
+ "primary_measures": "The same 5 measures as protocol_seeds.json, computed by evaluate.py / evaluate_external.py unchanged except for reading the hold-out set: age_centile_bias, real_vs_generated_auroc, age_mae_years, rate_rhythm_adherence, false_early_beats_normal. SUPERSEDED (2026-11-29): see primary_endpoint and secondary_measures; these five are now secondary.",
+ "primary_comparisons": [
+  "On the primary endpoint, the final model vs each of: A control (same non-developmental training extras), B_donor, VCG_simulator, DiffuSETS_finetune, DiffuSETS_scratch, LEAD_DM, SSSD_ECG_finetune (7 comparisons, Holm-adjusted)."
+ ],
+ "secondary_comparisons": [
+  "Bfix vs each baseline",
+  "DiffuSETS_finetune vs DiffuSETS_scratch (does adult pretraining help?)",
+  "DiffuSETS_finetune vs DiffuSETS_adult_asis, SSSD_ECG_finetune vs SSSD_ECG_adult_asis (how much do children's data add to an adult model?)",
+  "B_100Hz vs every baseline (resolution sensitivity check)",
+  "Bfix vs VCG_simulator",
+  "Results by age band for every arm (with intervals)"
+ ],
+ "decision_rule": "Primary: for each of the 9 comparisons, B is 'better' if the Holm-adjusted two-sided test (family of 9, alpha 0.05) favours B on age_conditional_frechet_distance; 'worse' if it favours the comparator. Secondary measures: 95% CIs without adjustment, reported as supporting evidence only; no claim rests on a secondary measure alone.",
+ "uncertainty": "Two-level bootstrap (2,000 resamples, seed 20261129): resample training seeds with replacement within each multi-seed arm, then patients; each request has 3 generated samples (generation seeds 20261128, 20261129, 20261130) and measures average over them. Differences are paired on the same resampled patients. Single-run arms (as-is, simulator) contribute sample-level but not seed-level variance; this is stated.",
+ "resolution_check": {
+  "B_100Hz": "B's and Bfix's hold-out ECGs resampled 256 -> 100 Hz and passed through evaluate_external.py exactly as the baselines' outputs.",
+  "reading": "If every B-vs-baseline verdict is unchanged for B_100Hz, the baselines' lower resolution does not explain the result. Any verdict that changes is reported as resolution-sensitive.",
+  "cost": "Mac measurement only; no GPU."
+ },
+ "external_validity": {
+  "status": "External dataset found and approved (2026-11-29). Search covered PhysioNet, Scientific Data and related literature; alternatives rejected: Zhejiang Children's Hospital normal ECGs (ages 0-6, access on request only, data licence unknown), Leipzig Heart Center (29 children, electrophysiology-lab recordings at 977 Hz), PTB-XL (37 children aged 1-14), MIMIC-IV-ECG (ages 12+, credentialed).",
+  "dataset": "Zheng et al., A large scale 12-lead electrocardiogram database for arrhythmia study (ecg-arrhythmia 1.0.0, PhysioNet, CC BY 4.0; Shaoxing People's Hospital and Ningbo First Hospital). Already on disk at experiments/external-young-adult/data/WFDBRecords, checksums verified at download against the publisher's SHA256SUMS. No new download.",
+  "eligible": "Header age 1 <= age < 15 y (present ages 4-14) and Dx labels only from {SR, ST, SA, SB} (sinus rhythm only): 1,283 ECGs at drafting, one ECG per patient per the publisher (from metadata only; no signals read for this purpose).",
+  "why_labels_not_used": "49% of these children are labelled sinus tachycardia (ST), which suggests adult rate cut-offs (an inference, not checked against measured heart rates). Their rhythm labels are therefore not used as generation conditions or for scoring.",
+  "processing": "Physical units converted to mV, the 8 independent leads (I, II, V1-V6) taken, first 10 s, Stage 1 features.clean (0.5 Hz high-pass, 50 Hz notch), 500 -> 256 Hz as prepare.py. No statistics fitted on external ECGs. Exclusions, reported with counts: unreadable or non-finite signals, a flat lead, or failure of the Stage 1 measurement (features.py). ZZU's bSQI threshold cannot be applied because bSQI is not provided for this dataset.",
+  "requests": "One generated ECG per eligible external ECG, requested as 'normal' with that child's age and sex; other targets drawn from the Stage 1 profiles exactly as for the hold-out. Generation seed 20261130.",
+  "measures": "Site-invariant only: intervals (PR, P, QRS, QT, QTc), the three axes and limb-lead amplitudes, as within-site centiles of generated ECGs relative to the real external children of the same age band, plus Wasserstein distances on those features; the primary endpoint's embedding metrics are reported descriptively only. Chest-lead amplitudes are excluded from all external comparisons (Stage 1 found them strongly site-specific). Rhythm-label measures are not scored externally.",
+  "arms": "All arms that are scored on the hold-out, with the same settings chosen for the hold-out.",
+  "uncertainty_and_rule": "Bootstrap over external patients (2,000 resamples, seed 20261130), Holm over the 9 primary comparisons on the mean site-invariant Wasserstein distance. Secondary analysis; it cannot overturn or replace the hold-out result.",
+  "real_reference": "The real external children are also scored against the ZZU age profiles (median centiles per feature) to show how much the two populations differ before comparing generators.",
+  "limitations": "All data are from China (three hospital groups in total); no external children under 4; external rhythm labels unusable; general-hospital children, not a children's hospital."
+ },
+ "secondary_checks": [
+  "Waveform copy check (copycheck.py) and nearest-neighbour memorisation on every arm",
+  "Breakdown by age band and rhythm (diagnose.py), descriptive only"
+ ],
+ "preregistration_and_blinding": {
+  "registration": "Before any hold-out or external signal is read: the locked protocol, all analysis code and its sha256 hashes are deposited in a public, time-stamped registry (OSF registration or a Zenodo DOI; the user creates the account). The registration ID is recorded here; without it the protocol is not considered locked.",
+  "version_control": "experiments/ code and protocols are committed to git before lock; the commit hash is part of the registration.",
+  "blinding": "Generated arrays are written under random arm codes; the code-to-arm key is held by the user and opened only after all measures are computed. If a second person is available, they run the locked scoring script.",
+  "amendments": "Any change after lock is a dated amendment in the public registry, stating what was known at the time."
+ },
+ "hardware_and_budget": {
+  "gpu": "RunPod RTX 4090. Generation of all arms (including B and Bfix) for the hold-out requests runs on the pod; only measurement runs on the Mac.",
+  "estimate": "About $55 of GPU in total (B improvement + pilot ~$20; DiffuSETS fine-tune ~$5, DiffuSETS scratch ~$6, LEAD-DM ~$10, SSSD-ECG fine-tune ~$10; hold-out/external generation and ECG-FM embeddings ~$5).",
+  "cost_guard": "To be set by the user before launch; pods delete themselves at the guard. Downloading and evaluation run in separate loops.",
+  "mac": "Measurement for about 25 arms x 3 samples on hold-out and external sets, with two delineators and embeddings: about 2-3 days of Mac compute; generated arrays float16, about 8-10 GB (current free space ~13 GB). Measurement may run on the pod with pinned versions if Mac time or disk is short."
+ },
+ "known_handicaps": [
+  "DiffuSETS generates at 102.4 Hz and SSSD-ECG at 100 Hz; fine timing features (QRS, PR) may be measured less precisely. Reported, not corrected.",
+  "DiffuSETS_scratch uses a label vector instead of text, as in the pilot.",
+  "SSSD-ECG has no age or sex input in its published form; in the as-is arm it cannot be asked for an age."
+ ],
+ "classifier_experiment": {
+  "status": "DRAFT PROPOSAL for the user to review; becomes part of the same registration.",
+  "question": "Does adding synthetic ECGs from B improve a rhythm classifier for children, tested on real hold-out children, compared with real data only, with A's synthetic ECGs, and with conventional augmentation?",
+  "endpoint_choice": "Multi-label rhythm classification over the generator labels: sinus tachycardia, sinus bradycardia, sinus arrhythmia, PAC, PVC (normal = none of these). Not the earlier conduction endpoint: 2,051 hold-out patients were already in the pediatric-adaptation cross-validation for that endpoint, so the hold-out is not fresh for it; it has never been used for rhythm classification.",
+  "training_pool": "Real ZZU gen_train ECGs only (the generators' training data); validation for early stopping: gen_val. Hold-out for testing only.",
+  "budgets": "10%, 25% and 100% of gen_train patients (nested, stratified by age band and label), because synthetic data matters most when real data is scarce.",
+  "arms": [
+   "real only",
+   "real + conventional augmentation (lead gain, noise, baseline wander, small time shifts)",
+   "real + A synthetic (A28)",
+   "real + B synthetic",
+   "real + Bfix synthetic",
+   "real + VCG simulator ECGs"
+  ],
+  "synthetic_amount": "For each budget, synthetic ECGs equal in number to the real training ECGs, with the same age, sex and label mix as the real training set, plus extra PAC and PVC requests to reach at least 200 of each (rare classes). Generated once per generator seed, fixed before training.",
+  "classifier": "One fixed 1D CNN (architecture, learning rate, epochs, early stopping on gen_val macro AUPRC) for all arms; 5 classifier seeds; nothing tuned on the hold-out.",
+  "primary_endpoint": "Macro AUPRC over the 5 rhythm labels on real hold-out ECGs at the 25% budget.",
+  "primary_comparisons": "real + B vs real only; real + B vs real + A; real + B vs real + conventional augmentation (Holm, family of 3).",
+  "secondary": "All budgets; per-label AUPRC and AUROC; results by age band; calibration; real + Bfix and real + simulator.",
+  "uncertainty": "Two-level bootstrap over classifier seeds (and generator seeds) and hold-out patients; paired.",
+  "external": "Not used for the classifier experiment: the external set's rhythm labels appear to use adult rate cut-offs.",
+  "points_for_user_review": [
+   "Is rhythm classification the right task, or is there a clinically more important target you can label?",
+   "Is the 25% budget the right primary setting?",
+   "Are 5 classifier seeds acceptable (cheap: small CNN on the Mac or pod)?"
+  ]
+ },
+ "before_submission": [
+  "Classifier experiment results (pre-specified in classifier_experiment).",
+  "Blinded paediatric cardiologist review: about 100 real and 100 generated ECGs, realism rating and fiducial annotation.",
+  "Copy/privacy: median-beat nearest-neighbour check and a membership-inference attack; confirm the ZZU licence allows releasing synthetic derivatives.",
+  "Claims worded as 'ZZU, ages 1-14, rhythm-level'; 'realistic' only if supported by the primary endpoint and the waveform AUROC."
+ ],
+ "not_claimed": "Generator fidelity is not evidence of classifier benefit. No clinician review yet. Baselines are adapted to children's data and are not identical to the published systems. SE-Diff is not used for any claim. gen_val results (seeds study, pilot, fixes) are exploratory: the 'report half' had already been scored in earlier analyses. Usefulness for diagnosis is tested separately in the classifier experiment.",
+ "sha256": "Filled at lock.",
+ "code": {
+  "folder": "diffusion/full/ (new code; the earlier hash-pinned scripts are imported unchanged)",
+  "files": {
+   "common.py": "paths, lock guard, round trip",
+   "prepare_sets.py": "request sets and real references; hold-out and external refuse to run before lock + registration",
+   "targets_full.py": "profile and donor targets",
+   "measure_full.py": "features.py + neurokit dwt delineator + ectopy scan",
+   "metrics_full.py": "per-record quantities and all feature-based measures",
+   "fd_full.py": "encoders, primary endpoint (age-band Fréchet distance), PRDC",
+   "wave_full.py": "waveform real-vs-generated AUROC",
+   "stats_full.py": "two-level bootstrap and Holm",
+   "smoke_compare.py": "end-to-end test on development data only"
+  },
+  "status": "In development (2026-11-29); hashes recorded at lock."
+ },
+ "known_before_lock": [
+  "2026-11-29 smoke test of the new analysis code on DEVELOPMENT data (gen_val; existing single-sample outputs of B and A28, 3 seeds each; sensitivity encoder ptbxl_cnn, not ECG-FM; 200 bootstrap resamples): B better than A28 on features.py-based measures (feature W1, centile KS, TSTR age, and the original five), no clear difference on the dwt-delineator W1, heart-rate W1 and waveform AUROC (0.895 vs 0.889), and WORSE on the embedding Fréchet distance (13.2 vs 10.1) and PRDC recall (0.77 vs 0.85). File: full/out/gen_val/smoke_compare.json. This was seen before lock; the primary endpoint and all measures were already specified and are NOT changed because of it."
+ ],
+ "stages": {
+  "stage1_internal_test": {
+   "purpose": "Go/no-go before any GPU spending: does B beat its internal controls on measures independent of the Stage 1 profiles and of features.py?",
+   "data": "gen_val (development; already used in earlier exploratory analyses). Exploratory, not confirmatory: it decides whether the paid study is worth running, and the result is reported as such.",
+   "arms": "B, A28, B_donor (3 training seeds x 3 samples each), VCG simulator (3 samples), Bfix (3 seeds x 3 samples, secondary).",
+   "encoder": "ptbxl_cnn (the sensitivity encoder; ECG-FM can only run on the pod). The hold-out analysis uses ECG-FM as primary.",
+   "measures": "Primary-type endpoint (age-band Fréchet distance, sensitivity encoder ptbxl_cnn on the Mac), PRDC recall/precision and waveform AUROC; Holm over B vs A28, B_donor, VCG. Supplementary measures computed but not used for the decision.",
+   "decision": "If B is not better than A28 and B_donor on the embedding endpoint, stop before Stage 2: fix B (e.g. sampling diversity) or narrow the claim, and tell the user before spending."
+  },
+  "stage2_external_baselines": [
+   "DiffuSETS_finetune (3 seeds)",
+   "DiffuSETS_scratch (3 seeds)",
+   "LEAD_DM (3 seeds, trained on ZZU)",
+   "SSSD_ECG_finetune (3 seeds)"
+  ],
+  "set_aside": [
+   "DiffuSETS_targets",
+   "DiffuSETS_adult_asis",
+   "SSSD_ECG_adult_asis (no age input)",
+   "SE-Diff (prerequisites unpublished, no licence; supplementary only)",
+   "5 seeds (3 kept)"
+  ],
+  "stage3": "Lock, public registration, one hold-out (and external) run of all retained arms."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "name": "FINAL_C2",
+ "run": "runs/B",
+ "mode": "siminit",
+ "t_start": 0.8,
+ "guidance": 1.5,
+ "steps": 50,
+ "subset": "all",
+ "n": 1004,
+ "age_centile_bias": 0.0977852145541417,
+ "real_vs_generated_auroc": 0.8290272045550333,
+ "age_mae_years": 2.038835114120857,
+ "rate_rhythm_adherence": 0.8900425230333098,
+ "false_early_beats_normal": 0.22077922077922077,
+ "rmssd_median_centile_normal": 0.5485858614391259,
+ "pac_a_like": 0.8717948717948718,
+ "pac_v_like": 0.0,
+ "pvc_a_like": 0.28,
+ "pvc_v_like": 0.86
+}

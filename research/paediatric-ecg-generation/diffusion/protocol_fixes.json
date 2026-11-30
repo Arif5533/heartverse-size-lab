@@ -1,0 +1,27 @@
+{
+ "locked_utc": "2026-11-18T08:25:31.786248+00:00",
+ "context": "User request (Nov 18, asleep): after the Gate 1 and pilot results, address B's weaknesses. Budget: $6 total overnight including the pilot (~$3.20 used).",
+ "known_at_lock": "Gate 1 (B beats A28 on all 5 measures, all seeds; B false early beats 0.435 vs real 0.084; AUROC 0.933). Baseline ECGs generated; DiffuSETS scored but its comparison with B not yet inspected. 40-record smoke test of siminit (not used for selection).",
+ "split": "results/tune_report_split.json (tune 405 patients / 497 ECGs; report 423 patients / 507 ECGs). Selection uses the tune half only; the report half is used once.",
+ "configs": {
+  "C0": "default sampling (noise start, profile-drawn targets), guidance 1.5, 50 steps",
+  "C1": "siminit t_start 0.9",
+  "C2": "siminit t_start 0.8",
+  "C3": "siminit t_start 0.7",
+  "C4": "siminit t_start 0.6",
+  "C5": "default, guidance 2.5",
+  "C6": "default, 100 steps",
+  "siminit": "start from the VCG simulator ECG for the request, noised to t_start; B targets = the simulator's imposed timing (HR, PR, P, QRS, QT); guidance 1.5, 50 steps"
+ },
+ "selection_rule": "On the tune half with B seed 20261028: rank each config on each of the 5 primary measures (compare.py definitions; 1 = best); choose the lowest mean rank; ties broken by lower false_early_beats_normal. The chosen config must beat C0 on mean rank, otherwise B is kept unchanged.",
+ "final_test": "Chosen config generated for B seeds 20261028, 1, 2 on all gen_val requests; scored with evaluate.py (Mac, unchanged) and compared ONLY on the report half against B (default), A28, DiffuSETS and SE-Diff with 2,000 patient-bootstrap resamples and the protocol_seeds decision rule (95% CI excludes 0 in favour AND better in every seed for multi-seed arms).",
+ "not_claimed": "Siminit changes how B is used at generation time, not how it was trained; it is reported as \"B + simulator-initialised sampling\". Fidelity is not classifier benefit.",
+ "sha256": {
+  "tune_eval.py": "16d68f925979bb638dc6a0db24449b5b706dce70f381c66fff298c088d128891",
+  "model.py": "edafb3e0d704f0ca0b7094e7cbb8b892fee0704105a1ad2d83d52e626a827355",
+  "evaluate.py": "0b18cc574052500106adceaa780a64f02bf49a7a53661bfb9c06031d682f405b",
+  "compare.py": "f8651faa0cd3726c4b405489298cb7cd76b8bffc1936b5025af0d012e3df28ef",
+  "../vcg-simulator/simulate.py": "34982c53ca29e579a120cb670a92ac9735e5d98f093610c7e37fe81b182a4e7c",
+  "results/tune_report_split.json": "b1ea7e0cf804c8d1fde8468e0a0f56e11bc6075f1d32bc1e038331e7f2f66d8e"
+ }
+}

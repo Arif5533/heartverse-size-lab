@@ -1,0 +1,23 @@
+neurokit2 0.2.10
+== C0 Wed Nov 18 09:43:30 UTC 2026
+   exit 0 Wed Nov 18 09:43:58 UTC 2026
+== C1 Wed Nov 18 09:43:58 UTC 2026
+   exit 0 Wed Nov 18 09:44:29 UTC 2026
+== C2 Wed Nov 18 09:44:29 UTC 2026
+   exit 0 Wed Nov 18 09:44:58 UTC 2026
+== C3 Wed Nov 18 09:44:58 UTC 2026
+   exit 0 Wed Nov 18 09:45:29 UTC 2026
+== C4 Wed Nov 18 09:45:29 UTC 2026
+   exit 0 Wed Nov 18 09:45:59 UTC 2026
+== C5 Wed Nov 18 09:45:59 UTC 2026
+   exit 0 Wed Nov 18 09:46:27 UTC 2026
+== C6 Wed Nov 18 09:46:27 UTC 2026
+   exit 0 Wed Nov 18 09:47:07 UTC 2026
+SELECTED C2 mean ranks {'C0': 5.2, 'C1': 4.4, 'C2': 2.8, 'C3': 3.6, 'C4': 4.2, 'C5': 3.4, 'C6': 4.4}
+== final B Wed Nov 18 09:47:07 UTC 2026
+   exit 0 Wed Nov 18 09:47:53 UTC 2026
+== final B_s1 Wed Nov 18 09:47:53 UTC 2026
+   exit 0 Wed Nov 18 09:48:38 UTC 2026
+== final B_s2 Wed Nov 18 09:48:38 UTC 2026
+   exit 0 Wed Nov 18 09:49:25 UTC 2026
+ALL DONE Wed Nov 18 09:49:25 UTC 2026
